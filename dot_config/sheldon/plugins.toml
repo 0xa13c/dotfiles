@@ -72,11 +72,6 @@ github = 'nyoungstudios/zsh-history-on-success'
 github = "zsh-users/zsh-autosuggestions"
 apply = ["fpath"]
 
-[plugins.zsh-menu-completion]
-github = "ohmyzsh/ohmyzsh"
-dir = "lib"
-use = ["completion.zsh"]
-
 [plugins.ohmyzsh-plugins]
 github = "ohmyzsh/ohmyzsh"
 use = [
@@ -120,7 +115,6 @@ use = [
     "plugins/docker-compose/docker-compose.plugin.zsh",
     "plugins/zsh-navigation-tools/zsh-navigation-tools.plugin.zsh",
     "plugins/zsh-interactive-cd/zsh-interactive-cd.plugin.zsh",
-    "plugins/last-working-dir/last-working-dir.plugin.zsh",
     "plugins/pip/pip.plugin.zsh",
     "plugins/python/python.plugin.zsh",
     "plugins/systemd/systemd.plugin.zsh",

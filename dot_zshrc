@@ -1,49 +1,42 @@
 # .zshrc
 #
-source ${ZDOTDIR:-$HOME}/.antidote/antidote.zsh
-antidote load 
-source ~/.zsh_plugins.zsh
-
-# Path to your Oh My Zsh installation.
-# export ZSH="$HOME/.oh-my-zsh"
+# source ${ZDOTDIR:-$HOME}/.antidote/antidote.zsh
+# antidote load 
+# source ~/.zsh_plugins.zsh
 
 # Lazy load functions --> including omz-install for loading plugins
 fpath=(~/.dotfiles/zsh/functions $fpath)
 autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
 
- # Path to plugin list
- #OMZ_PLUGIN_LIST="$HOME/.dotfiles/zsh/omz-plugins"
-
- # Read non-empty, non-comment lines into the plugins array
- #if [[ -f "$OMZ_PLUGIN_LIST" ]]; then
- #  plugins=(${(f)"$(grep -vE '^\s*#|^\s*$' "$OMZ_PLUGIN_LIST")"})
- #else
- #  plugins=(git)
- #fi
-
-
+#Fix rprompt indentation issue
+ZLE_RPROMPT_INDENT=0
 
 command_exists() {
   command -v "$@" >/dev/null 2>&1
 }
+# sheldon — plugin manager (oh-my-zsh)
+command_exists sheldon && eval "$(sheldon source)"
+
 # mise — version manager auto-switching for interactive shells
 command_exists mise  && eval "$(mise activate zsh)"
 
 # zoxide — smarter cd (replaces z). Provides `z` and `zi`.
-command_exists  zoxide && eval "$(zoxide init zsh)"
+command_exists zoxide && eval "$(zoxide init zsh)"
 
 # starship - cross shell theme management
 command_exists starship && eval "$(starship init zsh)"
 
-# sheldon — plugin manager (oh-my-zsh)
-# command_exists sheldon && eval "$(sheldon source)"
+# brew — package manager for macOS (Linuxbrew)
+command_exists brew && eval "$(brew shellenv zsh)"
+
+
 
 #source
 # build array of environment config files for sourcing
 #
 typeset -ga sources
 sources+="$HOME/.dotfiles/aliases.zsh"
-sources+="$HOME/.atuin/bin/env"
+#sources+="$HOME/.atuin/bin/env"
 #sources+="$ZSH/oh-my-zsh.sh"
 #
 # include sources
@@ -65,14 +58,14 @@ command_exists atuin && eval "$(atuin init zsh)"
  if [[ -n $SSH_CONNECTION ]]; then
    export EDITOR='micro'
  else
-   export EDITOR='code'
+   export EDITOR='cursor'
  fi
 
 # Compilation flags
  export ARCHFLAGS="-arch $(uname -m)"
 
 # Example aliases
- alias zshconfig="code ~/.zshrc"
+ alias zshconfig="cursor ~/.zshrc"
 # alias ohmyzsh="nvim ~/.oh-my-zsh"
 #
 # ----------------------------------------------------------------
@@ -128,3 +121,5 @@ zstyle :compinstall filename '/home/a13c/.zshrc'
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+
+

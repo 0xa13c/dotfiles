@@ -1,28 +1,25 @@
 {
-  "current_theme": "a3chron/ctp-blue@1.1",
-  "current_path": "/home/a13c/.config/stellar/a3chron/ctp-blue/1.1.toml",
-  "previous_theme": "void-div-0/stellar-cat-spacesuit@2.0",
-  "previous_path": "/home/a13c/.config/stellar/void-div-0/stellar-cat-spacesuit/2.0.toml",
+  "current_theme": "a13c/axenide-transient@1.0",
+  "current_path": "/home/a13c/.config/stellar/a13c/axenide-transient/1.0.toml",
+  "previous_theme": "a13c/tokyo-transient@1.0",
+  "previous_path": "/home/a13c/.config/stellar/a13c/tokyo-transient/1.0.toml",
   "downloaded_themes": [
-    "presets/tokyo-night",
-    "presets/axenide",
-    "a3chron/ctp-blue",
-    "presets/catppuccin-powerline",
-    "presets/jetpack",
-    "presets/rose-pine",
-    "richbl/gort",
-    "presets/gruvbox-rainbow",
-    "presets/pure",
-    "presets/dracula",
-    "presets/nerd-font-symbols",
-    "jeremi2214/spacial-webstack",
     "void-div-0/stellar-cat-spacesuit",
-    "a3chron/phex",
-    "renatomonroy/zash"
+    "a3chron/ctp-blue",
+    "presets/axenide",
+    "presets/tokyo-night",
+    "presets/jetpack"
   ],
-  "applied_hash": "d29f8c39b8a2d0cb1ac03cfa9d3804454a2063ebb2baaad4109ab193d25c1812",
-  "install_id": "6219ea95-2355-4b0d-a3bb-7fb58586215a",
-  "install_kind": "existing",
+  "authored_themes": [
+    "a13c/stellar-cat-transient",
+    "a13c/ctp-blue-transient",
+    "a13c/axenide-transient",
+    "a13c/tokyo-transient",
+    "a13c/jetpack-transient"
+  ],
+  "applied_hash": "4981ba10c2e398d145ea84a44a002bf19092c51999f514fb8685d8c0ced7d50c",
+  "install_id": "c4804094-84b6-473b-b622-dca48430b5d3",
+  "install_kind": "install",
   "reported_version": "1.8.0",
-  "reported_at": "2026-10-25T02:23:27Z"
+  "reported_at": "2026-11-24T07:10:51Z"
 }

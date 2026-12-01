@@ -1,5 +1,10 @@
 -- Change the default Omarchy look'n'feel.
 
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
+
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general
 -- hl.config({
 --   general = {
@@ -14,16 +19,16 @@
 -- })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
- hl.config({
-   decoration = {
+-- hl.config({
+--   decoration = {
 --     -- Use round window corners.
 --     rounding = 8,
 --
 --     -- Dim unfocused windows (0.0 = no dim, 1.0 = fully dimmed).
-     dim_inactive = false,
-     dim_strength = 0.15,
-   },
- })
+--     dim_inactive = true,
+--     dim_strength = 0.15,
+--   },
+-- })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#animations
 -- hl.config({

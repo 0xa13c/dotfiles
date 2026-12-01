@@ -1,0 +1,124 @@
+echo $PATH
+source /usr/share/nvm/init-nvm.sh
+sudo pacman -S fasd
+systemd --help
+systemctl --help
+systemctl list-units
+curl -fsSL https://raw.githubusercontent.com/a3chron/stellar/main/install.sh | bash
+stellar apply void-div-0/stellar-cat-spacesuit
+stellar fork void-div-0/stellar-cat-spacesuit stellar-cat-transient
+stellar apply a3chron/ctp-blue
+stellar fork a3chron/ctp-blue ctp-blue-transient
+stellar apply presets/axenide
+stellar fork presets/axenide axenide-transient
+stellar apply presets/tokyo-night
+stellar fork presets/tokyo-night tokyo-transient
+stellar apply presets/jetpack
+stellar fork presets/jetpack jetpack-transient
+mkdir .dotfiles
+cd .dotfiles
+touch omz-plugins
+micro omz-plugins
+omz-install zsh-users/zsh-autosuggestions
+omz-install zsh-users zsh-autosuggestions
+cat ~/.dotfiles/omz-plugins
+cat /home/a13c/.dotfiles/omz-plugins >> "history-substring-search"
+cat /home/a13c/.dotfiles/omz-plugins >> "kitty"
+cat /home/a13c/.dotfiles/omz-plugins >> "safe-paste"
+cat /home/a13c/.dotfiles/omz-plugins >> "sudo"
+cat /home/a13c/.dotfiles/omz-plugins >> "tailscale"
+cat /home/a13c/.dotfiles/omz-plugins >> "tmux"
+cat /home/a13c/.dotfiles/omz-plugins >> "vscode"
+cat /home/a13c/.dotfiles/omz-plugins >> "zsh-syntax-highlighting"
+cat /home/a13c/.dotfiles/omz-plugins >> "zsh-interactive-cd"
+omz-install mattmc3 starship-ftl
+yay -S zsh-antidote\
+
+cd /usr/share/zsh-antidote
+cd functions
+micro antidote-init
+micro antidote.zsh
+yay --help
+yay -R zsh-antidote
+git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-$HOME}/.antidote
+touch ${ZDOTDIR:-$HOME}/.zsh_plugins.txt
+stellar list
+stellar apply a13c/tokyo-transient
+cd ~
+cp .zsh_plugins.txt .zsh_plugins.zsh
+antidote bundle <~/.zsh_plugins.txt >~/.zsh_plugins.zsh
+cd .config/zsh/
+mkdir -p $ZDOTDIR/.zshrc.d
+mkdir $ZDOTDIR/.zshrc.d
+whoami
+sudo pacman -S micro
+micro .zshrc
+sudo pacman -S chezmoi
+chezmoi --help
+chezmoi init https://github.com/0xa13c/dotfiles.git
+nvim ~/.config/stellar/a13c/tokyo-transient/1.0.toml
+nvim ~/.config/stellar/presets/jetpack/1.0.toml
+nvim ~/.zshrc
+omarchy plugin add https://github.com/kristofferR/omarchy-groups.git --enable\
+
+cd ~/.cache/yay
+l
+cat ~/.zshrc
+cd ~/.config/chezmoi
+chezmoi cd
+nvim .zshrc
+cd .antidote
+export FUNCNEST=1000
+echo $FUNCNEST
+ls -a
+sudo pacman -U ~/Downloads/grok-bot-1.3.0-1.x86_64.rpm
+cd ~/Downloads/
+sudo pacman -U grok-bot_1.3.0_amd64.deb
+stellar apply a13c/axenide
+stellar apply a13c/axenide-transient
+omarchy plugin add https://github.com/cfgava/omarchy-sysmanager.git --enable
+omarchy plugin add https://github.com/uBruckhaus/omarchy-settings-manager.git --enable\
+
+zellij
+omarchy plugin add https://github.com/TiagoPortfolio/omarchy-quiver.git --enable\
+
+mkdir conf.d
+sudo pacman -S sheldon
+sheldon
+sheldon init
+sudo pacman -S --needed base-devel
+exec zsh
+alias
+.cache/yay/nerdfonts-installer-bin/ 
+..
+eza -la 
+la
+~
+nvim ~/.config/sheldon/plugins.toml
+__enhancd::cd .git
+__enhancd::cd ~
+chezmoi re-add ~/.config/sheldon/plugins.toml
+chezmoi add ~/.config/stellar/a13c
+chezmoi add ~/.config/stellar/config.json
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+ echo >> /home/a13c/.zshrc\
+    echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"' >> /home/a13c/.zshrc\
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+which brew
+sudo pacman -S base-devel
+brew help
+sudo pacman -S base-devel procps-ng curl file git
+__enhancd::cd ~
+__enhancd::cd -
+la
+..
+ll
+tar -xvf nerdfonts-installer-2026.07.17.tar.gz
+ll
+\mv -i nerd_fonts_installer-2026.07.17 ~/apps
+__enhancd::cd ~/apps
+ll
+__enhancd::cd nerd_fonts_installer-2026.07.17
+ll
+chezmoi re-add ~/.config/hypr/
+omarchy-refresh-hyprland

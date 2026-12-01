@@ -4,5 +4,5 @@
 include "/usr/share/omarchy/default/xcompose"
 
 # Identification
-<Multi_key> <space> <n> : "Alec Ralston"
+<Multi_key> <space> <n> : "Alexander Ralston"
 <Multi_key> <space> <e> : "0xa13c@gmail.com"

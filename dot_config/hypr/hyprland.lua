@@ -27,5 +27,5 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
-hl.env("HYPRCURSOR_THEME", "Nordzy-cursors-white")
-hl.env("HYPRCURSOR_SIZE", "24")
+
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/settings-manager.lua") -- omarchy-settings-manager

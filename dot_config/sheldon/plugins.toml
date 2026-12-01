@@ -18,6 +18,16 @@ shell = "zsh"
 github = 'romkatv/zsh-defer'
 apply = ['source']
 
+[plugins.starship-ftl]
+github = 'mattmc3/starship-ftl'
+apply = ['source']
+
+[plugins.starship-ftl.hooks]
+post = '''
+    ftl-prompt starship
+    ftl-transient on
+    '''
+
 [plugins.zsh-syntax-highlighting]
 github = 'zsh-users/zsh-syntax-highlighting'
 apply = ['defer']
@@ -28,18 +38,16 @@ apply = ['defer']
 
 [plugins.fzf-zsh]
 github = "junegunn/fzf"
+apply = ["fzf-source"]
 dir = "shell"
 use = [
     "completion.zsh",
     "key-bindings.zsh" 
     ]
 
-[plugins.fzf-zsh-source]
-github = "junegunn/fzf"
-apply = ["fzf-source"]
-hooks.post = '''
-    export FZF_DEFAULT_OPTS="--reverse"
-    '''
+#[plugins.fzf-zsh-source]
+#github = "junegunn/fzf"
+#apply = ["fzf-source"]
 
 [plugins.fzf-tab]
 github = "Aloxaf/fzf-tab"
@@ -69,12 +77,7 @@ github = "ohmyzsh/ohmyzsh"
 dir = "lib"
 use = ["completion.zsh"]
 
-
-
-[plugins.oh-my-zsh]
-github = "ohmyzsh/ohmyzsh"
-
-[plugins.oh-my-zsh-plugins]
+[plugins.ohmyzsh-plugins]
 github = "ohmyzsh/ohmyzsh"
 use = [
     #
@@ -96,14 +99,22 @@ use = [
     "plugins/autojump/autojump.plugin.zsh",
     "plugins/chezmoi/chezmoi.plugin.zsh",
     "plugins/colorize/colorize.plugin.zsh",
+    "plugins/command-not-found/command-not-found.plugin.zsh",
+    "plugins/common-aliases/common-aliases.plugin.zsh",
+    "plugins/copybuffer/copybuffer.plugin.zsh",
+    "plugins/extract/extract.plugin.zsh",
     "plugins/eza/eza.plugin.zsh",
+    "plugins/fancy-ctrl-z/fancy-ctrl-z.plugin.zsh",
+    "plugins/fasd/fasd.plugin.zsh",
+    "plugins/foot/foot.plugin.zsh",
+    "plugins/globalias/globalias.plugin.zsh",
     "plugins/hermes/hermes.plugin.zsh",
+    "plugins/magic-enter/magic-enter.plugin.zsh",
     "plugins/mise/mise.plugin.zsh",
     "plugins/node/node.plugin.zsh",
     "plugins/starship/starship.plugin.zsh",
     "plugins/tailscale/tailscale.plugin.zsh",
     "plugins/tmux/tmux.plugin.zsh",
-    "plugins/zoxide/zoxide.plugin.zsh",
     "plugins/gh/gh.plugin.zsh",
     "plugins/docker/docker.plugin.zsh",
     "plugins/docker-compose/docker-compose.plugin.zsh",
@@ -121,99 +132,16 @@ use = [
 ]
   apply = ['defer']
 
-[plugins.zoxide]
-github = "ajeetdsouza/zoxide"
-apply = ["defer"]
+#[plugins.zoxide]
+#github = "ajeetdsouza/zoxide"
+#apply = ["defer"]
 
 
 [templates]
+source = "{{ hooks?.pre | nl }}{% for file in files %}source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
 defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
 fzf-install = "{{ dir }}/install --bin > /dev/null \n path=($path {{ dir }}/bin(N-/))\n"
 fzf-source = "source <(fzf --zsh)"
-
-#[plugins.custom-commands]
-#inline = 'autoload -Uz dev cdgwq cdw uv-format'
-
-#[plugins.fzf]
-#github = 'junegunn/fzf'
-#apply = ['fzf-install']
-#hooks.post = '''
-#export FZF_DEFAULT_OPTS="--reverse"
-#'''
-
-
-#[plugins.zsh-history-shell-options]
-#inline = '''
-#setopt INC_APPEND_HISTORY_TIME
-#setopt INC_APPEND_HISTORY
-#'''
-
-#
-# Language-related plugins
-#
-
-#[#plugins.lang]
-#inline = '''
-#function _lang() {
-#    export LANG='en_US.UTF-8'
-#}
-#zsh-defer _lang
-#'''
-
-#[plugins.go]
-#inline = '''
-#function _go() {
-#    export GOPATH="${HOME}/ghq"
-#    export GOROOT=$(go env GOROOT)
-#
-#    typeset -gU path
-#    path=(
-#        $path
-#        ${GOPATH}/bin(N-/)
-#        ${HOME}/.go/bin(N-/)
-#    )
-#}
-#zsh-defer _go
-#'''
-#
-#[plugins.rust]
-#inline = '''
-#function _rust() {
-#    typeset -gU path
-#    path=(
-#        $path
-#        ${HOME}/.cargo/bin(N-/)
-#    )
-#}
-#zsh-defer _rust
-#'''
-#
-#[plugins.bun]
-#inline = '''
-#export BUN_INSTALL="$HOME/.bun"
-#
-#typeset -gU path
-#path+=(
-#    $BUN_INSTALL/bin(N-/)
-#)
-
-# bun completions
-#[ -s "$HOME/.bun/_bun" ] && zsh-defer "$HOME/.bun/_bun"
-#'''
-
-#
-# Alias
-#
-
-#[plugins.common-alias]
-#local = '~/.config/alias'
-#use = ['common.sh']
-#apply = ['source']
-
-#[plugins.common-shell]
-#local = '~/.config/shell'
-#use = ['npm-guard.sh']
-#apply = ['source']
-
-
-
+PATH = 'export PATH="{{ dir }}:$PATH"'
+path = 'path=( "{{ dir }}" $path )'
+fpath = 'fpath=( "{{ dir }}" $fpath )'

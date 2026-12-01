@@ -1,2 +1,3 @@
 -- Extra autostart processes.
- o.launch_on_start("deskflow")
+ o.launch_on_start("1password")
+ 

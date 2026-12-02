@@ -18,7 +18,7 @@
 -- Change an existing binding. o.rebind takes the same arguments as o.bind.
 -- This example replaces the default file manager with Flea.
 -- o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea" })
-o.bind("SUPER + SHIFT + S", "Quiver", { panel = "tiago.scratchpad" })
+o.rebind("SUPER + SHIFT + S", "Quiver", { panel = "tiago.scratchpad" })
 
 -- Disable a default binding without replacing it.
 -- hl.unbind("SUPER + SHIFT + B")

@@ -37,21 +37,29 @@ github = 'b4b4r07/enhancd'
 apply = ['defer']
 
 [plugins.fzf-zsh]
-github = "junegunn/fzf"
-apply = ["fzf-source"]
-dir = "shell"
+github = 'junegunn/fzf'
+apply = ['fzf-source']
+dir = 'shell'
 use = [
-    "completion.zsh",
-    "key-bindings.zsh" 
+    'completion.zsh',
+    'key-bindings.zsh' 
     ]
 
 #[plugins.fzf-zsh-source]
-#github = "junegunn/fzf"
-#apply = ["fzf-source"]
+#github = 'junegunn/fzf'
+#apply = ['fzf-source']
 
 [plugins.fzf-tab]
-github = "Aloxaf/fzf-tab"
-apply = ["defer"]
+github = 'Aloxaf/fzf-tab'
+apply = ['defer']
+
+[plugins.fzf-widget]
+github = 'viasite-ansible/fzf-widgets'
+apply = ['defer']
+
+[plugins.fzf-mark]
+github = 'urbainvaes/fzf-marks'
+apply = ['defer']
 
 [plugins.zsh-autopair]
 github = 'hlissner/zsh-autopair'
@@ -69,11 +77,11 @@ apply = ['defer']
 github = 'nyoungstudios/zsh-history-on-success'
 
 [plugins.zsh-autocorrect]
-github = "zsh-users/zsh-autosuggestions"
-apply = ["fpath"]
+github = 'zsh-users/zsh-autosuggestions'
+apply = ['fpath']
 
 [plugins.ohmyzsh-plugins]
-github = "ohmyzsh/ohmyzsh"
+github = 'ohmyzsh/ohmyzsh'
 use = [
     #
     # Load necessary functions first
@@ -102,7 +110,7 @@ use = [
     "plugins/fancy-ctrl-z/fancy-ctrl-z.plugin.zsh",
     "plugins/fasd/fasd.plugin.zsh",
     "plugins/foot/foot.plugin.zsh",
-    "plugins/globalias/globalias.plugin.zsh",
+   # "plugins/globalias/globalias.plugin.zsh",
     "plugins/hermes/hermes.plugin.zsh",
     "plugins/magic-enter/magic-enter.plugin.zsh",
     "plugins/mise/mise.plugin.zsh",
@@ -127,8 +135,8 @@ use = [
   apply = ['defer']
 
 #[plugins.zoxide]
-#github = "ajeetdsouza/zoxide"
-#apply = ["defer"]
+#github = 'ajeetdsouza/zoxide'
+#apply = ['defer']
 
 
 [templates]

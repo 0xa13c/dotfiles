@@ -74,3 +74,34 @@ source "${BASH_IT?}/bash_it.sh"
 export RANGER_LOAD_DEFAULT_RC=FALSE
 
 eval "$(oh-my-posh init bash --config /home/a13c/.cache/oh-my-posh/themes/multiverse-neon.omp.json)"
+
+# Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
+[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+
+# If not running interactively, don't do anything else (leave this above the rc source)
+[[ $- != *i* ]] && return
+
+# Add your own exports, aliases, and functions here.
+#
+# Make an alias for invoking commands you use constantly
+# alias p='python'
+
+command_exists() {
+  command -v "$@" >/dev/null 2>&1
+}
+# mise — version manager auto-switching for interactive shells
+command_exists mise  && eval "$(mise activate bash)"
+
+# zoxide — smarter cd (replaces z). Provides `z` and `zi`.
+command_exists  zoxide && eval "$(zoxide init bash)"
+
+# starship - cross shell theme management
+#command_exists starship && eval "$(starship init bash)"
+
+
+# atuin - history backup and sync w/ fuzzy search aliases and dotfiles
+command_exists atuin && eval "$(atuin init bash)" 
+
+# All the default Omarchy aliases and functions
+# (don't mess with these directly, just overwrite them here!)
+source "$OMARCHY_PATH/default/bash/rc"

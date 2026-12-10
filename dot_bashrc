@@ -9,6 +9,10 @@ esac
 
 # Path to the bash it configuration
 BASH_IT="/home/a13c/.bash_it"
+DOTFILES="/home/a13c/.dotfiles"
+
+# oh-0my-posh needs ~/bin added to PATH to be found
+export PATH=$PATH:/home/a13c/bin
 
 # Lock and Load a custom theme file.
 # Leave empty to disable theming.
@@ -36,7 +40,7 @@ export IRC_CLIENT='irssi'
 TODO="t"
 
 # Set this to the location of your work or project folders
-#BASH_IT_PROJECT_PATHS="${HOME}/Projects:/Volumes/work/src"
+BASH_IT_PROJECT_PATHS="${HOME}/projects"
 
 # Set this to false to turn off version control status checking within the prompt for all themes
 #SCM_CHECK=true
@@ -53,7 +57,7 @@ TODO="t"
 # command duration is displayed.
 #COMMAND_DURATION_MIN_SECONDS=1
 
-# Set Xterm/screen/Tmux title with shortened command and directory.
+# Set Xterm/screen/Tmux titl>>e >with shortened command and directory.
 # Uncomment this to set.
 #SHORT_TERM_LINE=true
 
@@ -73,10 +77,8 @@ source "${BASH_IT?}/bash_it.sh"
 
 export RANGER_LOAD_DEFAULT_RC=FALSE
 
-eval "$(oh-my-posh init bash --config /home/a13c/.cache/oh-my-posh/themes/multiverse-neon.omp.json)"
-
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
-[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+[[ -r $DOTFILES/bash/env-bootstrap ]] && source $DOTFILES/bash/env-bootstrap
 
 # If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return
@@ -104,4 +106,8 @@ command_exists atuin && eval "$(atuin init bash)"
 
 # All the default Omarchy aliases and functions
 # (don't mess with these directly, just overwrite them here!)
-source "$OMARCHY_PATH/default/bash/rc"
+source "$DOTFILES/bash/rc"
+
+command_exists oh-my-posh && eval "$(oh-my-posh init bash --config /home/a13c/.cache/oh-my-posh/themes/multiverse-neon.omp.json)"
+
+

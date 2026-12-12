@@ -1,0 +1,7 @@
+: "${OMARCHY_PATH:=$HOME/.dotfiles}"
+source "$OMARCHY_PATH/bash/envs"
+source "$OMARCHY_PATH/bash/shell"
+source "$OMARCHY_PATH/bash/aliases"
+source "$OMARCHY_PATH/bash/functions"
+source "$OMARCHY_PATH/bash/init"
+[[ $- == *i* ]] && bind -f "$OMARCHY_PATH/bash/inputrc"

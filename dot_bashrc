@@ -9,22 +9,22 @@ esac
 
 # Path to the bash it configuration
 BASH_IT="/home/a13c/.bash_it"
-DOTFILES="/home/a13c/.dotfiles"
-
-# oh-0my-posh needs ~/bin added to PATH to be found
-export PATH=$PATH:/home/a13c/bin
 
 # Lock and Load a custom theme file.
 # Leave empty to disable theming.
 # location "$BASH_IT"/themes/
-BASH_IT_THEME='multiverse-neon'
+BASH_IT_THEME=''
 
 # Some themes can show whether `sudo` has a current token or not.
 # Set `$THEME_CHECK_SUDO` to `true` to check every prompt:
-THEME_CHECK_SUDO='true'
+#THEME_CHECK_SUDO='true'
 
 # (Advanced): Change this to the name of your remote repo if you
-# cloned bash-it with a remote other than origin such as `bobby
+# cloned bash-it with a remote other than origin such as `bash-it`.
+#BASH_IT_REMOTE='bash-it'
+
+# (Advanced): Change this to the name of the main development branch if
+# you renamed it or if it was changed for some reason
 #BASH_IT_DEVELOPMENT_BRANCH='master'
 
 # Your place for hosting Git repos. I use this for private repos.
@@ -40,7 +40,7 @@ export IRC_CLIENT='irssi'
 TODO="t"
 
 # Set this to the location of your work or project folders
-BASH_IT_PROJECT_PATHS="${HOME}/projects"
+BASH_IT_PROJECT_PATHS="${HOME}/projects:${HOME}/Work"
 
 # Set this to false to turn off version control status checking within the prompt for all themes
 #SCM_CHECK=true
@@ -52,12 +52,12 @@ BASH_IT_PROJECT_PATHS="${HOME}/projects"
 
 # If your theme use command duration, uncomment this to
 # enable display of last command duration.
-#BASH_IT_COMMAND_DURATION=true
+BASH_IT_COMMAND_DURATION=true
 # You can choose the minimum time in seconds before
 # command duration is displayed.
-#COMMAND_DURATION_MIN_SECONDS=1
+COMMAND_DURATION_MIN_SECONDS=1
 
-# Set Xterm/screen/Tmux titl>>e >with shortened command and directory.
+# Set Xterm/screen/Tmux title with shortened command and directory.
 # Uncomment this to set.
 #SHORT_TERM_LINE=true
 
@@ -67,26 +67,16 @@ BASH_IT_PROJECT_PATHS="${HOME}/projects"
 
 # (Advanced): Uncomment this to make Bash-it reload itself automatically
 # after enabling or disabling aliases, plugins, and completions.
- BASH_IT_AUTOMATIC_RELOAD_AFTER_CONFIG_CHANGE=1
+BASH_IT_AUTOMATIC_RELOAD_AFTER_CONFIG_CHANGE=1
 
 # Uncomment this to make Bash-it create alias reload.
- BASH_IT_RELOAD_LEGACY=1
+#BASH_IT_RELOAD_LEGACY=1
 
 # Load Bash It
 source "${BASH_IT?}/bash_it.sh"
 
+export DOTFILES="${HOME}/.dotfiles"
 export RANGER_LOAD_DEFAULT_RC=FALSE
-
-# Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
-[[ -r $DOTFILES/bash/env-bootstrap ]] && source $DOTFILES/bash/env-bootstrap
-
-# If not running interactively, don't do anything else (leave this above the rc source)
-[[ $- != *i* ]] && return
-
-# Add your own exports, aliases, and functions here.
-#
-# Make an alias for invoking commands you use constantly
-# alias p='python'
 
 command_exists() {
   command -v "$@" >/dev/null 2>&1
@@ -106,8 +96,6 @@ command_exists atuin && eval "$(atuin init bash)"
 
 # All the default Omarchy aliases and functions
 # (don't mess with these directly, just overwrite them here!)
-source "$DOTFILES/bash/rc"
+ source "$DOTFILES/bash/rc"
 
 command_exists oh-my-posh && eval "$(oh-my-posh init bash --config /home/a13c/.cache/oh-my-posh/themes/multiverse-neon.omp.json)"
-
-

@@ -4,6 +4,6 @@
 
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 
-export PATH=$PATH:/home/a13c/bin
+export PATH="$PATH:/home/a13c/.local/bin:/home/a13c/bin" 
 
 

@@ -124,4 +124,4 @@ command_exists atuin && eval "$(atuin init zsh)"
 command_exists sheldon && eval "$(sheldon source)"
 
 # starship - cross shell theme management
-command_exists starship && eval "$(starship init zsh)"
+#command_exists starship && eval "$(starship init zsh)"

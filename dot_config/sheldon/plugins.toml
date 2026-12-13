@@ -18,16 +18,6 @@ shell = "zsh"
 github = 'romkatv/zsh-defer'
 apply = ['source']
 
-[plugins.starship-ftl]
-github = 'mattmc3/starship-ftl'
-apply = ['source']
-
-[plugins.starship-ftl.hooks]
-post = '''
-    ftl-prompt starship
-    ftl-transient on
-    '''
-
 [plugins.zsh-syntax-highlighting]
 github = 'zsh-users/zsh-syntax-highlighting'
 apply = ['defer']
@@ -133,6 +123,16 @@ use = [
     "plugins/zsh-history-substring-search/zsh-history-substring-search.plugin.zsh",
 ]
   apply = ['defer']
+
+[plugins.starship-ftl]
+github = 'mattmc3/starship-ftl'
+apply = ['source']
+
+[plugins.starship-ftl.hooks]
+post = '''
+    ftl-prompt starship
+    ftl-transient on
+    '''
 
 #[plugins.zoxide]
 #github = 'ajeetdsouza/zoxide'

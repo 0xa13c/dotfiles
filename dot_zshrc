@@ -5,11 +5,11 @@
 # source ~/.zsh_plugins.zsh
 
 # Lazy load functions --> including omz-install for loading plugins
-fpath=(~/.dotfiles/zsh/functions $fpath)
-autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
+#fpath=(~/.dotfiles/zsh/functions $fpath)
+#autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
 
 #Fix rprompt indentation issue
-ZLE_RPROMPT_INDENT=0
+#ZLE_RPROMPT_INDENT=0
 
 #source
 # build array of environment config files for sourcing
@@ -117,11 +117,15 @@ command_exists zoxide && eval "$(zoxide init zsh)"
 # brew — package manager for macOS (Linuxbrew)
 command_exists brew && eval "$(brew shellenv zsh)"
 
-# Config Atuin
-command_exists atuin && eval "$(atuin init zsh)"
+# starship - cross shell theme management
+command_exists starship && eval "$(starship init zsh)"
 
 # sheldon — plugin manager (oh-my-zsh)
 command_exists sheldon && eval "$(sheldon source)"
 
-# starship - cross shell theme management
-#command_exists starship && eval "$(starship init zsh)"
+# Config Atuin
+command_exists atuin && eval "$(atuin init zsh)"
+
+# oh-my-posh: cross shell theme management
+# command_exists oh-my-posh && eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/themes/powerlevel10k_rainbow.toml)"
+

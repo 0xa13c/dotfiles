@@ -18,6 +18,18 @@ shell = "zsh"
 github = 'romkatv/zsh-defer'
 apply = ['source']
 
+[plugins.zsh-autopair]
+github = 'hlissner/zsh-autopair'
+apply = ['source']
+
+[plugins.zsh-autosuggestions]
+github = 'zsh-users/zsh-autosuggestions'
+apply = ['defer']
+
+[plugins.zsh-completions]
+github = 'zsh-users/zsh-completions'
+apply = ['defer']
+
 [plugins.zsh-syntax-highlighting]
 github = 'zsh-users/zsh-syntax-highlighting'
 apply = ['defer']
@@ -51,24 +63,9 @@ apply = ['defer']
 github = 'urbainvaes/fzf-marks'
 apply = ['defer']
 
-[plugins.zsh-autopair]
-github = 'hlissner/zsh-autopair'
-apply = ['source']
-
-[plugins.zsh-autosuggestions]
-github = 'zsh-users/zsh-autosuggestions'
-apply = ['defer']
-
-[plugins.zsh-completions]
-github = 'zsh-users/zsh-completions'
-apply = ['defer']
-
 [plugins.zsh-history-on-success]
 github = 'nyoungstudios/zsh-history-on-success'
 
-[plugins.zsh-autocorrect]
-github = 'zsh-users/zsh-autosuggestions'
-apply = ['fpath']
 
 [plugins.ohmyzsh-plugins]
 github = 'ohmyzsh/ohmyzsh'
@@ -105,7 +102,7 @@ use = [
     "plugins/magic-enter/magic-enter.plugin.zsh",
     "plugins/mise/mise.plugin.zsh",
     "plugins/node/node.plugin.zsh",
-    "plugins/starship/starship.plugin.zsh",
+   # "plugins/starship/starship.plugin.zsh",
     "plugins/tailscale/tailscale.plugin.zsh",
     "plugins/tmux/tmux.plugin.zsh",
     "plugins/gh/gh.plugin.zsh",

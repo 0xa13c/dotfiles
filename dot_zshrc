@@ -11,26 +11,6 @@ autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
 #Fix rprompt indentation issue
 ZLE_RPROMPT_INDENT=0
 
-command_exists() {
-  command -v "$@" >/dev/null 2>&1
-}
-# sheldon — plugin manager (oh-my-zsh)
-command_exists sheldon && eval "$(sheldon source)"
-
-# mise — version manager auto-switching for interactive shells
-command_exists mise  && eval "$(mise activate zsh)"
-
-# zoxide — smarter cd (replaces z). Provides `z` and `zi`.
-command_exists zoxide && eval "$(zoxide init zsh)"
-
-# starship - cross shell theme management
-command_exists starship && eval "$(starship init zsh)"
-
-# brew — package manager for macOS (Linuxbrew)
-command_exists brew && eval "$(brew shellenv zsh)"
-
-
-
 #source
 # build array of environment config files for sourcing
 #
@@ -46,9 +26,6 @@ foreach file (`echo $sources`)
         source $file
     fi
 end
-
-#Config Atuin
-command_exists atuin && eval "$(atuin init zsh)"
 
 # User configuration
 
@@ -128,5 +105,23 @@ zstyle :compinstall filename '/home/a13c/.zshrc'
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+command_exists() {
+  command -v "$@" >/dev/null 2>&1
+}
+# mise — version manager auto-switching for interactive shells
+command_exists mise  && eval "$(mise activate zsh)"
 
+# zoxide — smarter cd (replaces z). Provides `z` and `zi`.
+command_exists zoxide && eval "$(zoxide init zsh)"
 
+# brew — package manager for macOS (Linuxbrew)
+command_exists brew && eval "$(brew shellenv zsh)"
+
+# Config Atuin
+command_exists atuin && eval "$(atuin init zsh)"
+
+# sheldon — plugin manager (oh-my-zsh)
+command_exists sheldon && eval "$(sheldon source)"
+
+# starship - cross shell theme management
+command_exists starship && eval "$(starship init zsh)"

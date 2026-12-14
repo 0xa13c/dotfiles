@@ -24,8 +24,30 @@ $hostname\
 $line_break\
 [‎]()"""
 
+right_format = """
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$time"""
+
 [profiles]
-transient = "$character"
+transient = '''
+$shell\
+$sudo\
+$username\
+$character 
+'''
+
+rtransient = '''
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$time
+'''
 
 [character]
 format = "$symbol"

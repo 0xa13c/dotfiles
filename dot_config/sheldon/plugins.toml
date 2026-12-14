@@ -127,6 +127,8 @@ apply = ['source']
 
 [plugins.starship-ftl.hooks]
 post = '''
+    setopt transient_rprompt
+    autoload -Uz promptinit && promptinit
     ftl-prompt starship
     ftl-transient on
     '''

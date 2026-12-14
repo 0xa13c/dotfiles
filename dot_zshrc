@@ -9,7 +9,7 @@
 #autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
 
 #Fix rprompt indentation issue
-#ZLE_RPROMPT_INDENT=0
+ZLE_RPROMPT_INDENT=0
 
 #source
 # build array of environment config files for sourcing

@@ -55,6 +55,12 @@ use = [
 github = 'Aloxaf/fzf-tab'
 apply = ['defer']
 
+[plugins.fzf-tab.hooks]
+post = '''
+    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+    zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+    '''
+
 [plugins.fzf-widget]
 github = 'viasite-ansible/fzf-widgets'
 apply = ['defer']

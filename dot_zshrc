@@ -93,9 +93,6 @@ export FZF_DEFAULT_COMMAND="fd --type file --color=always"
 export FZF_DEFAULT_OPTS="--ansi"
 
 # Lines configured by zsh-newuser-install
-HISTFILE=~/.histfile
-HISTSIZE=10000
-SAVEHIST=20000
 setopt autocd beep extendedglob nomatch notify
 bindkey -e
 # End of lines configured by zsh-newuser-install
@@ -104,6 +101,36 @@ zstyle :compinstall filename '/home/a13c/.zshrc'
 
 autoload -Uz compinit
 compinit
+
+# History settings
+HISTSIZE=20000
+HISTFILE=~/.histfile
+SAVEHIST=$HISTSIZE
+# erase duplicates
+HISTDUP=erase 
+# append to the history instead of overwriting
+setopt appendhistory 
+# share history with other active instances
+setopt sharehistory 
+# prevent commands from being stored in history if they start with a space
+setopt hist_ignore_space 
+# prevent duplications from being added
+setopt hist_ignore_all_dups
+setopt hist_save_no_dups
+setopt hist_ignore_dups
+# prevent duplicates from being shown when searching history
+setopt hist_find_no_dups
+
+# Completion 
+zstyle ':completion:*' matcher-list  "m:{a-z}={A-Za-z}"
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu no
+
+zstyle ':completion:*:*:docker:*' option-stacking yes
+zstyle ':completion:*:*:docker-*:*' option-stacking yes
+
+# Shell Integrations
+
 # End of lines added by compinstall
 command_exists() {
   command -v "$@" >/dev/null 2>&1
@@ -112,10 +139,13 @@ command_exists() {
 command_exists mise  && eval "$(mise activate zsh)"
 
 # zoxide — smarter cd (replaces z). Provides `z` and `zi`.
-command_exists zoxide && eval "$(zoxide init zsh)"
+command_exists zoxide && eval "$(zoxide init --cmd cd zsh)"
 
 # brew — package manager for macOS (Linuxbrew)
 command_exists brew && eval "$(brew shellenv zsh)"
+
+# Amoxide - shell prompt manager
+command_exists am && eval "$(am init zsh)"
 
 # starship - cross shell theme management
 command_exists starship && eval "$(starship init zsh)"

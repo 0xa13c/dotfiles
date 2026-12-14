@@ -5,13 +5,17 @@
 
 # Sets user-defined palette
 # Palettes must be defined _after_ this line
-palette = "catppuccin_mocha"
+palette = "catppuccin_latte"
 continuation_prompt = '[▶▶](bright-blue) '
 
 format = "$directory$git_branch$git_status$time$cmd_duration $fill $dotnet$rust$custom$shell $line_break$character"
 
+#right_format = "$time"
+
 [profiles]
 transient = "$character "
+
+rtransient = "$time"
 
 [directory]
 truncation_length = 4

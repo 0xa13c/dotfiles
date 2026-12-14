@@ -5,8 +5,8 @@
 # source ~/.zsh_plugins.zsh
 
 # Lazy load functions --> including omz-install for loading plugins
-#fpath=(~/.dotfiles/zsh/functions $fpath)
-#autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
+fpath=(~/.dotfiles/zsh/functions $fpath)
+autoload -Uz ~/.dotfiles/zsh/functions/*(.:t)
 
 #Fix rprompt indentation issue
 ZLE_RPROMPT_INDENT=0
@@ -15,7 +15,7 @@ ZLE_RPROMPT_INDENT=0
 # build array of environment config files for sourcing
 #
 typeset -ga sources
-sources+="$HOME/.dotfiles/aliases.zsh"
+sources+="$HOME/.dotfiles/zsh/aliases.zsh"
 #sources+="$HOME/.atuin/bin/env"
 #sources+="$ZSH/oh-my-zsh.sh"
 #
@@ -83,14 +83,9 @@ add_to_PATH "$HOME/."
 if [[ -o interactive ]] && command -v fzf > /dev/null; then
     source <(fzf --zsh)
 fi
-export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
-  --border="rounded" --preview-window="border-rounded"
-  --layout="reverse-list"'
-# fzf integration with fd
-export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_DEFAULT_COMMAND="fd --type file --color=always"
-export FZF_DEFAULT_OPTS="--ansi"
+
+export FZF_DEFAULT_OPTS_FILE=~/.config/fzf/.fzfrc
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $FZF_DEFAULT_OPTS_FILE"
 
 # Lines configured by zsh-newuser-install
 setopt autocd beep extendedglob nomatch notify

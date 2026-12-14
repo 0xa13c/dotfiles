@@ -126,7 +126,6 @@ alias gd=lazygit
 alias globurl='noglob urlglobber '
 alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}'
 alias gs='git status '
-alias history=omz_history
 alias md='mkdir -p'
 alias naliases=n-aliases
 alias ncd=n-cd
